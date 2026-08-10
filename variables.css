@@ -1,0 +1,667 @@
+
+/* ============================================================
+   RANKED CALCULATOR
+   VARIABLES
+   ------------------------------------------------------------
+   Sistema central de variáveis visuais da aplicação.
+   ============================================================ */
+
+
+/* ============================================================
+   01. ROOT
+   ============================================================ */
+
+:root {
+
+    /* --------------------------------------------------------
+       CORES — BACKGROUND
+       -------------------------------------------------------- */
+
+    --color-background: #050a12;
+    --color-background-soft: #07111d;
+    --color-background-deep: #03070d;
+
+    --color-surface: #091522;
+    --color-surface-light: #0d1d2c;
+    --color-surface-lighter: #122638;
+
+    --color-surface-hover: #142d40;
+    --color-surface-active: #18374b;
+
+
+    /* --------------------------------------------------------
+       CORES — AZUL
+       -------------------------------------------------------- */
+
+    --color-blue: #0bc4e3;
+    --color-blue-light: #48e0f5;
+    --color-blue-dark: #087b9a;
+    --color-blue-deep: #062c40;
+
+    --color-blue-muted: #17627a;
+
+    --color-cyan: #00d4ff;
+    --color-cyan-soft: rgba(0, 212, 255, 0.15);
+
+
+    /* --------------------------------------------------------
+       CORES — DOURADO
+       -------------------------------------------------------- */
+
+    --color-gold: #c8aa6e;
+    --color-gold-light: #f0e6d2;
+    --color-gold-bright: #ffe9a8;
+
+    --color-gold-dark: #8a6a32;
+    --color-gold-deep: #4d391c;
+
+    --color-gold-muted: #a58a5b;
+
+    --color-gold-soft: rgba(200, 170, 110, 0.15);
+
+
+    /* --------------------------------------------------------
+       CORES — TEXTO
+       -------------------------------------------------------- */
+
+    --color-text-primary: #f0e6d2;
+    --color-text-secondary: #b8c5d4;
+    --color-text-muted: #7e91a5;
+    --color-text-dark: #536577;
+
+    --color-text-white: #ffffff;
+    --color-text-black: #000000;
+
+
+    /* --------------------------------------------------------
+       CORES — ESTADOS
+       -------------------------------------------------------- */
+
+    --color-success: #1ec98f;
+    --color-success-light: #55e5ad;
+    --color-success-dark: #087653;
+    --color-success-soft: rgba(30, 201, 143, 0.15);
+
+    --color-danger: #d94b5b;
+    --color-danger-light: #f06b7a;
+    --color-danger-dark: #8e2734;
+    --color-danger-soft: rgba(217, 75, 91, 0.15);
+
+    --color-warning: #e8b84a;
+    --color-warning-light: #f6d477;
+    --color-warning-dark: #956f20;
+    --color-warning-soft: rgba(232, 184, 74, 0.15);
+
+    --color-info: #3e9bd6;
+    --color-info-light: #6ab9e8;
+    --color-info-dark: #21648e;
+    --color-info-soft: rgba(62, 155, 214, 0.15);
+
+
+    /* --------------------------------------------------------
+       RANKS — PALETA BASE
+       -------------------------------------------------------- */
+
+    --rank-iron: #6e6e73;
+    --rank-bronze: #a97142;
+    --rank-silver: #aeb7c2;
+    --rank-gold: #d7ad4f;
+    --rank-platinum: #55c7b2;
+    --rank-emerald: #3bc77c;
+    --rank-diamond: #6ec8e8;
+    --rank-master: #9b7cff;
+    --rank-grandmaster: #d14b55;
+    --rank-challenger: #f2d37a;
+
+
+    /* --------------------------------------------------------
+       BORDAS
+       -------------------------------------------------------- */
+
+    --border-color: rgba(200, 170, 110, 0.22);
+    --border-color-strong: rgba(200, 170, 110, 0.55);
+
+    --border-blue: rgba(11, 196, 227, 0.22);
+    --border-blue-strong: rgba(11, 196, 227, 0.55);
+
+    --border-light: rgba(240, 230, 210, 0.08);
+    --border-dark: rgba(0, 0, 0, 0.5);
+
+    --border-success: rgba(30, 201, 143, 0.5);
+    --border-danger: rgba(217, 75, 91, 0.5);
+
+
+    /* --------------------------------------------------------
+       BORDAS — ESPESSURAS
+       -------------------------------------------------------- */
+
+    --border-width-thin: 1px;
+    --border-width-medium: 2px;
+    --border-width-thick: 3px;
+
+
+    /* --------------------------------------------------------
+       RADIUS
+       -------------------------------------------------------- */
+
+    --radius-xs: 2px;
+    --radius-sm: 4px;
+    --radius-md: 6px;
+    --radius-lg: 10px;
+    --radius-xl: 14px;
+    --radius-2xl: 20px;
+
+    --radius-round: 50%;
+    --radius-pill: 999px;
+
+
+    /* --------------------------------------------------------
+       SOMBRAS
+       -------------------------------------------------------- */
+
+    --shadow-xs:
+        0 2px 5px rgba(0, 0, 0, 0.25);
+
+    --shadow-sm:
+        0 4px 10px rgba(0, 0, 0, 0.30);
+
+    --shadow-md:
+        0 8px 20px rgba(0, 0, 0, 0.40);
+
+    --shadow-lg:
+        0 15px 35px rgba(0, 0, 0, 0.50);
+
+    --shadow-xl:
+        0 25px 60px rgba(0, 0, 0, 0.60);
+
+
+    /* --------------------------------------------------------
+       GLOW — AZUL
+       -------------------------------------------------------- */
+
+    --glow-blue-sm:
+        0 0 8px rgba(11, 196, 227, 0.25);
+
+    --glow-blue-md:
+        0 0 18px rgba(11, 196, 227, 0.30);
+
+    --glow-blue-lg:
+        0 0 35px rgba(11, 196, 227, 0.35);
+
+
+    /* --------------------------------------------------------
+       GLOW — DOURADO
+       -------------------------------------------------------- */
+
+    --glow-gold-sm:
+        0 0 8px rgba(200, 170, 110, 0.20);
+
+    --glow-gold-md:
+        0 0 18px rgba(200, 170, 110, 0.28);
+
+    --glow-gold-lg:
+        0 0 35px rgba(200, 170, 110, 0.35);
+
+
+    /* --------------------------------------------------------
+       GLOW — ESTADOS
+       -------------------------------------------------------- */
+
+    --glow-success:
+        0 0 18px rgba(30, 201, 143, 0.30);
+
+    --glow-danger:
+        0 0 18px rgba(217, 75, 91, 0.30);
+
+
+    /* --------------------------------------------------------
+       GRADIENTES — BACKGROUND
+       -------------------------------------------------------- */
+
+    --gradient-background:
+        linear-gradient(
+            135deg,
+            #03070d 0%,
+            #07111d 50%,
+            #050a12 100%
+        );
+
+    --gradient-surface:
+        linear-gradient(
+            145deg,
+            #0d1d2c 0%,
+            #091522 100%
+        );
+
+    --gradient-surface-reverse:
+        linear-gradient(
+            145deg,
+            #091522 0%,
+            #0d1d2c 100%
+        );
+
+
+    /* --------------------------------------------------------
+       GRADIENTES — DOURADO
+       -------------------------------------------------------- */
+
+    --gradient-gold:
+        linear-gradient(
+            135deg,
+            #8a6a32 0%,
+            #c8aa6e 45%,
+            #f0e6d2 100%
+        );
+
+    --gradient-gold-dark:
+        linear-gradient(
+            135deg,
+            #4d391c 0%,
+            #8a6a32 100%
+        );
+
+
+    /* --------------------------------------------------------
+       GRADIENTES — AZUL
+       -------------------------------------------------------- */
+
+    --gradient-blue:
+        linear-gradient(
+            135deg,
+            #062c40 0%,
+            #087b9a 50%,
+            #0bc4e3 100%
+        );
+
+    --gradient-blue-dark:
+        linear-gradient(
+            135deg,
+            #030f1a 0%,
+            #062c40 100%
+        );
+
+
+    /* --------------------------------------------------------
+       GRADIENTES — STATUS
+       -------------------------------------------------------- */
+
+    --gradient-success:
+        linear-gradient(
+            135deg,
+            #087653 0%,
+            #1ec98f 100%
+        );
+
+    --gradient-danger:
+        linear-gradient(
+            135deg,
+            #8e2734 0%,
+            #d94b5b 100%
+        );
+
+
+    /* --------------------------------------------------------
+       TIPOGRAFIA
+       -------------------------------------------------------- */
+
+    --font-family-base:
+        "Segoe UI",
+        Roboto,
+        Helvetica,
+        Arial,
+        sans-serif;
+
+    --font-family-display:
+        "Segoe UI",
+        Roboto,
+        Helvetica,
+        Arial,
+        sans-serif;
+
+    --font-family-mono:
+        "Cascadia Code",
+        "Courier New",
+        monospace;
+
+
+    /* --------------------------------------------------------
+       TAMANHOS DE TEXTO
+       -------------------------------------------------------- */
+
+    --font-size-xs: 0.6875rem;
+    --font-size-sm: 0.8125rem;
+    --font-size-md: 0.9375rem;
+    --font-size-base: 1rem;
+    --font-size-lg: 1.125rem;
+    --font-size-xl: 1.25rem;
+    --font-size-2xl: 1.5rem;
+    --font-size-3xl: 1.875rem;
+    --font-size-4xl: 2.25rem;
+    --font-size-5xl: 3rem;
+    --font-size-6xl: 3.75rem;
+
+
+    /* --------------------------------------------------------
+       PESOS DA FONTE
+       -------------------------------------------------------- */
+
+    --font-weight-light: 300;
+    --font-weight-regular: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --font-weight-extrabold: 800;
+
+
+    /* --------------------------------------------------------
+       ALTURA DAS LINHAS
+       -------------------------------------------------------- */
+
+    --line-height-tight: 1.1;
+    --line-height-snug: 1.25;
+    --line-height-normal: 1.5;
+    --line-height-relaxed: 1.7;
+
+
+    /* --------------------------------------------------------
+       ESPAÇAMENTOS
+       -------------------------------------------------------- */
+
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.25rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+    --space-10: 2.5rem;
+    --space-12: 3rem;
+    --space-16: 4rem;
+    --space-20: 5rem;
+    --space-24: 6rem;
+
+
+    /* --------------------------------------------------------
+       CONTAINER
+       -------------------------------------------------------- */
+
+    --container-xs: 480px;
+    --container-sm: 640px;
+    --container-md: 768px;
+    --container-lg: 1024px;
+    --container-xl: 1200px;
+    --container-2xl: 1440px;
+
+    --container-padding: 1.25rem;
+
+
+    /* --------------------------------------------------------
+       ALTURAS
+       -------------------------------------------------------- */
+
+    --header-height: 76px;
+
+    --input-height: 48px;
+
+    --button-height: 46px;
+    --button-height-lg: 54px;
+
+
+    /* --------------------------------------------------------
+       TRANSIÇÕES
+       -------------------------------------------------------- */
+
+    --transition-instant: 100ms ease;
+    --transition-fast: 180ms ease;
+    --transition-normal: 300ms ease;
+    --transition-slow: 500ms ease;
+
+    --transition-bounce:
+        350ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+
+    /* --------------------------------------------------------
+       Z-INDEX
+       -------------------------------------------------------- */
+
+    --z-base: 1;
+    --z-content: 10;
+    --z-header: 100;
+    --z-dropdown: 200;
+    --z-overlay: 500;
+    --z-modal: 600;
+    --z-toast: 700;
+    --z-tooltip: 800;
+
+
+    /* --------------------------------------------------------
+       OPACIDADES
+       -------------------------------------------------------- */
+
+    --opacity-disabled: 0.45;
+    --opacity-muted: 0.65;
+    --opacity-hover: 0.85;
+    --opacity-full: 1;
+
+
+    /* --------------------------------------------------------
+       FORMULÁRIOS
+       -------------------------------------------------------- */
+
+    --input-background: #07111d;
+    --input-background-hover: #0b1c2b;
+    --input-background-focus: #0d2232;
+
+    --input-border:
+        rgba(200, 170, 110, 0.25);
+
+    --input-border-hover:
+        rgba(200, 170, 110, 0.50);
+
+    --input-border-focus:
+        rgba(11, 196, 227, 0.75);
+
+    --input-placeholder:
+        #627589;
+
+
+    /* --------------------------------------------------------
+       PROGRESS BAR
+       -------------------------------------------------------- */
+
+    --progress-background: #07111d;
+
+    --progress-fill:
+        linear-gradient(
+            90deg,
+            #087b9a,
+            #0bc4e3
+        );
+
+    --progress-height: 8px;
+
+
+    /* --------------------------------------------------------
+       PAINÉIS
+       -------------------------------------------------------- */
+
+    --panel-background: #091522;
+
+    --panel-background-hover: #0d1d2c;
+
+    --panel-border:
+        1px solid rgba(200, 170, 110, 0.20);
+
+    --panel-border-hover:
+        1px solid rgba(200, 170, 110, 0.45);
+
+    --panel-padding: 1.5rem;
+
+
+    /* --------------------------------------------------------
+       BOTÕES
+       -------------------------------------------------------- */
+
+    --button-primary-background:
+        linear-gradient(
+            135deg,
+            #8a6a32,
+            #c8aa6e
+        );
+
+    --button-primary-hover:
+        linear-gradient(
+            135deg,
+            #a17d3d,
+            #f0e6d2
+        );
+
+    --button-primary-text: #050a12;
+
+    --button-secondary-background:
+        #0d1d2c;
+
+    --button-secondary-hover:
+        #142d40;
+
+    --button-secondary-text:
+        #f0e6d2;
+
+
+    /* --------------------------------------------------------
+       FOCUS
+       -------------------------------------------------------- */
+
+    --focus-ring:
+        0 0 0 3px rgba(11, 196, 227, 0.20);
+
+    --focus-border:
+        rgba(11, 196, 227, 0.75);
+
+
+    /* --------------------------------------------------------
+       BREAKPOINTS
+       -------------------------------------------------------- */
+
+    --breakpoint-xs: 360px;
+    --breakpoint-sm: 576px;
+    --breakpoint-md: 768px;
+    --breakpoint-lg: 992px;
+    --breakpoint-xl: 1200px;
+    --breakpoint-2xl: 1440px;
+
+
+    /* --------------------------------------------------------
+       ASPECTOS DECORATIVOS
+       -------------------------------------------------------- */
+
+    --decorative-line:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(200, 170, 110, 0.65),
+            transparent
+        );
+
+    --decorative-line-blue:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(11, 196, 227, 0.65),
+            transparent
+        );
+
+
+    /* --------------------------------------------------------
+       OVERLAYS
+       -------------------------------------------------------- */
+
+    --overlay-dark:
+        rgba(3, 7, 13, 0.80);
+
+    --overlay-panel:
+        rgba(9, 21, 34, 0.92);
+
+    --overlay-blue:
+        rgba(6, 44, 64, 0.30);
+
+    --overlay-gold:
+        rgba(200, 170, 110, 0.08);
+
+
+    /* --------------------------------------------------------
+       SCROLLBAR
+       -------------------------------------------------------- */
+
+    --scrollbar-track:
+        #03070d;
+
+    --scrollbar-thumb:
+        #34495a;
+
+    --scrollbar-thumb-hover:
+        #c8aa6e;
+
+}
+
+
+/* ============================================================
+   02. DARK MODE BASE
+   ------------------------------------------------------------
+   A aplicação já nasce em uma estética escura.
+   ============================================================ */
+
+html {
+    color-scheme: dark;
+}
+
+
+/* ============================================================
+   03. SELEÇÃO DE TEXTO
+   ============================================================ */
+
+::selection {
+    background: var(--color-blue);
+    color: var(--color-background-deep);
+}
+
+
+/* ============================================================
+   04. SCROLLBAR
+   ============================================================ */
+
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: var(--radius-pill);
+    border: 2px solid var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-thumb-hover);
+}
+
+
+/* ============================================================
+   05. REDUÇÃO DE MOVIMENTO
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    :root {
+        --transition-instant: 0ms;
+        --transition-fast: 0ms;
+        --transition-normal: 0ms;
+        --transition-slow: 0ms;
+        --transition-bounce: 0ms;
+    }
+
+}

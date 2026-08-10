@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Calculadora de partidas ranqueadas inspirada no universo competitivo de League of Legends."
+    >
+
+    <meta
+        name="theme-color"
+        content="#050b14"
+    >
+
+    <meta
+        name="author"
+        content="Ranked Calculator"
+    >
+
+    <title>Ranked Calculator | Calculadora de Partidas</title>
+
+    <!-- =========================================================
+         CSS
+         ========================================================= -->
+
+    <link
+        rel="stylesheet"
+        href="variables.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="components.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+</head>
+
+<body>
+
+    <!-- =========================================================
+         SKIP LINK
+         ========================================================= -->
+
+    <a
+        href="#main-content"
+        class="skip-link"
+    >
+        Pular para o conteúdo principal
+    </a>
+
+
+    <!-- =========================================================
+         HEADER
+         ========================================================= -->
+
+    <header class="site-header">
+
+        <div class="container header-container">
+
+            <!-- MARCA -->
+
+            <a
+                href="#"
+                class="brand"
+                aria-label="Ranked Calculator - Página inicial"
+            >
+
+                <span
+                    class="brand-symbol"
+                    aria-hidden="true"
+                >
+                    ⚔
+                </span>
+
+                <span class="brand-content">
+
+                    <span class="brand-name">
+                        RANKED
+                    </span>
+
+                    <span class="brand-subtitle">
+                        CALCULATOR
+                    </span>
+
+                </span>
+
+            </a>
+
+
+            <!-- NAVEGAÇÃO -->
+
+            <nav
+                class="main-navigation"
+                aria-label="Navegação principal"
+            >
+
+                <ul class="navigation-list">
+
+                    <li class="navigation-item">
+                        <a
+                            href="#calculator"
+                            class="navigation-link active"
+                        >
+                            Calculadora
+                        </a>
+                    </li>
+
+                    <li class="navigation-item">
+                        <a
+                            href="#progress"
+                            class="navigation-link"
+                        >
+                            Progressão
+                        </a>
+                    </li>
+
+                    <li class="navigation-item">
+                        <a
+                            href="#statistics"
+                            class="navigation-link"
+                        >
+                            Estatísticas
+                        </a>
+                    </li>
+
+                    <li class="navigation-item">
+                        <a
+                            href="#history"
+                            class="navigation-link"
+                        >
+                            Histórico
+                        </a>
+                    </li>
+
+                </ul>
+
+            </nav>
+
+
+            <!-- STATUS -->
+
+            <div class="header-status">
+
+                <span
+                    class="status-indicator"
+                    aria-hidden="true"
+                ></span>
+
+                <span class="status-text">
+                    Sistema online
+                </span>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================================================
+         MAIN
+         ========================================================= -->
+
+    <main
+        id="main-content"
+        class="main-content"
+    >
+
+        <!-- =====================================================
+             HERO
+             ===================================================== -->
+
+        <section
+            class="hero-section"
+            aria-labelledby="hero-title"
+        >
+
+            <div class="container hero-container">
+
+                <div class="hero-content">
+
+                    <span class="eyebrow">
+                        RANKED MATCH ANALYZER
+                    </span>
+
+                    <h1 id="hero-title">
+                        CALCULE SUA
+                        <span class="highlight">
+                            PROGRESSÃO RANQUEADA
+                        </span>
+                    </h1>
+
+                    <p class="hero-description">
+                        Simule o resultado das suas partidas,
+                        acompanhe seus Pontos de Liga e descubra
+                        quanto falta para alcançar o próximo nível.
+                    </p>
+
+                </div>
+
+
+                <div
+                    class="hero-decoration"
+                    aria-hidden="true"
+                >
+
+                    <span class="decoration-line"></span>
+
+                    <span class="decoration-symbol">
+                        ◈
+                    </span>
+
+                    <span class="decoration-line"></span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             CALCULATOR
+             ===================================================== -->
+
+        <section
+            id="calculator"
+            class="calculator-section"
+            aria-labelledby="calculator-title"
+        >
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <span class="section-kicker">
+                        MATCH CALCULATOR
+                    </span>
+
+                    <h2 id="calculator-title">
+                        Configuração da partida
+                    </h2>
+
+                    <p>
+                        Informe as condições atuais da sua conta
+                        para calcular o resultado da partida.
+                    </p>
+
+                </div>
+
+
+                <div class="calculator-layout">
+
+
+                    <!-- =========================================
+                         INPUT PANEL
+                         ========================================= -->
+
+                    <article class="panel calculator-panel">
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <span class="panel-kicker">
+                                    CONFIGURAÇÃO
+                                </span>
+
+                                <h3>
+                                    Dados da partida
+                                </h3>
+
+                            </div>
+
+                            <span
+                                class="panel-icon"
+                                aria-hidden="true"
+                            >
+                                ⚔
+                            </span>
+
+                        </div>
+
+
+                        <form
+                            id="ranked-form"
+                            class="ranked-form"
+                            novalidate
+                        >
+
+
+                            <!-- RANK -->
+
+                            <div class="form-group">
+
+                                <label
+                                    for="current-rank"
+                                    class="form-label"
+                                >
+                                    Rank atual
+                                </label>
+
+                                <div class="select-wrapper">
+
+                                    <select
+                                        id="current-rank"
+                                        name="currentRank"
+                                        class="form-control"
+                                        required
+                                    >
+
+                                        <option
+                                            value=""
+                                            selected
+                                            disabled
+                                        >
+                                            Selecione seu rank
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                                <small
+                                    id="rank-help"
+                                    class="form-help"
+                                >
+                                    Selecione o elo atual da sua conta.
+                                </small>
+
+                            </div>
+
+
+                            <!-- DIVISÃO -->
+
+                            <div class="form-group">
+
+                                <label
+                                    for="current-division"
+                                    class="form-label"
+                                >
+                                    Divisão
+                                </label>
+
+                                <div class="select-wrapper">
+
+                                    <select
+                                        id="current-division"
+                                        name="currentDivision"
+                                        class="form-control"
+                                        required
+                                        disabled
+                                    >
+
+                                        <option
+                                            value=""
+                                            selected
+                                            disabled
+                                        >
+                                            Selecione a divisão
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                                <small class="form-help">
+                                    A divisão será atualizada de acordo
+                                    com o rank selecionado.
+                                </small>
+
+                            </div>
+
+
+                            <!-- PDL -->
+
+                            <div class="form-group">
+
+                                <label
+                                    for="current-points"
+                                    class="form-label"
+                                >
+                                    Pontos de Liga atuais
+                                </label>
+
+                                <div class="input-with-suffix">
+
+                                    <input
+                                        type="number"
+                                        id="current-points"
+                                        name="currentPoints"
+                                        class="form-control"
+                                        min="0"
+                                        max="100"
+                                        step="1"
+                                        placeholder="Ex.: 65"
+                                        required
+                                    >
+
+                                    <span class="input-suffix">
+                                        PDL
+                                    </span>
+
+                                </div>
+
+                                <small class="form-help">
+                                    Informe sua quantidade atual de
+                                    Pontos de Liga.
+                                </small>
+
+                            </div>
+
+
+                            <!-- RESULTADO -->
+
+                            <div class="form-group">
+
+                                <label
+                                    for="match-result"
+                                    class="form-label"
+                                >
+                                    Resultado da partida
+                                </label>
+
+                                <div
+                                    class="result-selector"
+                                    role="radiogroup"
+                                    aria-label="Resultado da partida"
+                                >
+
+                                    <label
+                                        class="result-option result-win"
+                                    >
+
+                                        <input
+                                            type="radio"
+                                            name="matchResult"
+                                            value="victory"
+                                            required
+                                        >
+
+                                        <span class="result-option-content">
+
+                                            <span
+                                                class="result-icon"
+                                                aria-hidden="true"
+                                            >
+                                                ▲
+                                            </span>
+
+                                            <span>
+                                                Vitória
+                                            </span>
+
+                                        </span>
+
+                                    </label>
+
+
+                                    <label
+                                        class="result-option result-loss"
+                                    >
+
+                                        <input
+                                            type="radio"
+                                            name="matchResult"
+                                            value="defeat"
+                                            required
+                                        >
+
+                                        <span class="result-option-content">
+
+                                            <span
+                                                class="result-icon"
+                                                aria-hidden="true"
+                                            >
+                                                ▼
+                                            </span>
+
+                                            <span>
+                                                Derrota
+                                            </span>
+
+                                        </span>
+
+                                    </label>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- PDL DA PARTIDA -->
+
+                            <div class="form-group">
+
+                                <label
+                                    for="match-points"
+                                    class="form-label"
+                                >
+                                    Pontos da partida
+                                </label>
+
+                                <div class="input-with-suffix">
+
+                                    <input
+                                        type="number"
+                                        id="match-points"
+                                        name="matchPoints"
+                                        class="form-control"
+                                        min="0"
+                                        max="100"
+                                        step="1"
+                                        placeholder="Ex.: 25"
+                                        required
+                                    >
+
+                                    <span class="input-suffix">
+                                        PDL
+                                    </span>
+
+                                </div>
+
+                                <small class="form-help">
+                                    Quantidade de PDL ganhos ou perdidos
+                                    nesta partida.
+                                </small>
+
+                            </div>
+
+
+                            <!-- BOTÕES -->
+
+                            <div class="form-actions">
+
+                                <button
+                                    type="submit"
+                                    id="calculate-button"
+                                    class="btn btn-primary btn-large"
+                                >
+
+                                    <span
+                                        class="button-icon"
+                                        aria-hidden="true"
+                                    >
+                                        ◈
+                                    </span>
+
+                                    <span>
+                                        Calcular resultado
+                                    </span>
+
+                                </button>
+
+                                <button
+                                    type="reset"
+                                    id="reset-button"
+                                    class="btn btn-secondary"
+                                >
+                                    Limpar dados
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </article>
+
+
+                    <!-- =========================================
+                         RESULT PANEL
+                         ========================================= -->
+
+                    <article
+                        class="panel result-panel"
+                        aria-live="polite"
+                    >
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <span class="panel-kicker">
+                                    RESULTADO
+                                </span>
+
+                                <h3>
+                                    Resultado da simulação
+                                </h3>
+
+                            </div>
+
+                            <span
+                                class="panel-icon"
+                                aria-hidden="true"
+                            >
+                                ◈
+                            </span>
+
+                        </div>
+
+
+                        <!-- ESTADO INICIAL -->
+
+                        <div
+                            id="result-empty"
+                            class="result-empty"
+                        >
+
+                            <div
+                                class="empty-icon"
+                                aria-hidden="true"
+                            >
+                                ⚔
+                            </div>
+
+                            <h4>
+                                Aguardando cálculo
+                            </h4>
+
+                            <p>
+                                Preencha os dados da partida e
+                                execute o cálculo para visualizar
+                                sua nova pontuação.
+                            </p>
+
+                        </div>
+
+
+                        <!-- RESULTADO -->
+
+                        <div
+                            id="result-content"
+                            class="result-content hidden"
+                        >
+
+                            <!-- STATUS DA PARTIDA -->
+
+                            <div
+                                id="match-status"
+                                class="match-status"
+                            >
+
+                                <span
+                                    id="match-status-icon"
+                                    class="match-status-icon"
+                                    aria-hidden="true"
+                                >
+                                    ▲
+                                </span>
+
+                                <div>
+
+                                    <span class="status-label">
+                                        RESULTADO DA PARTIDA
+                                    </span>
+
+                                    <strong id="match-status-text">
+                                        Vitória
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- RANK -->
+
+                            <div class="rank-display">
+
+                                <span class="rank-display-label">
+                                    NOVA CLASSIFICAÇÃO
+                                </span>
+
+                                <div
+                                    id="rank-emblem"
+                                    class="rank-emblem"
+                                    aria-hidden="true"
+                                >
+                                    ◈
+                                </div>
+
+                                <h4 id="result-rank">
+                                    Diamante III
+                                </h4>
+
+                                <span
+                                    id="result-division"
+                                    class="rank-division"
+                                >
+                                    90 PDL
+                                </span>
+
+                            </div>
+
+
+                            <!-- PONTOS -->
+
+                            <div class="points-summary">
+
+                                <div class="points-item">
+
+                                    <span>
+                                        Pontos anteriores
+                                    </span>
+
+                                    <strong id="previous-points">
+                                        65
+                                    </strong>
+
+                                </div>
+
+
+                                <div
+                                    class="points-change positive"
+                                    id="points-change"
+                                >
+                                    +25 PDL
+                                </div>
+
+
+                                <div class="points-item">
+
+                                    <span>
+                                        Pontos atuais
+                                    </span>
+
+                                    <strong id="new-points">
+                                        90
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- PROGRESSO -->
+
+                            <div class="progress-container">
+
+                                <div class="progress-header">
+
+                                    <span>
+                                        Progresso na divisão
+                                    </span>
+
+                                    <strong id="progress-value">
+                                        90%
+                                    </strong>
+
+                                </div>
+
+                                <div
+                                    class="progress-track"
+                                    role="progressbar"
+                                    aria-valuemin="0"
+                                    aria-valuemax="100"
+                                    aria-valuenow="90"
+                                    aria-label="Progresso na divisão"
+                                >
+
+                                    <div
+                                        id="progress-bar"
+                                        class="progress-bar"
+                                        style="width: 90%;"
+                                    ></div>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- PRÓXIMO RANK -->
+
+                            <div class="next-rank">
+
+                                <span class="next-rank-label">
+                                    PRÓXIMO OBJETIVO
+                                </span>
+
+                                <strong id="next-rank">
+                                    Diamante II
+                                </strong>
+
+                                <span id="points-to-next">
+                                    Faltam 10 PDL
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             PROGRESS SECTION
+             ===================================================== -->
+
+        <section
+            id="progress"
+            class="progress-section"
+            aria-labelledby="progress-title"
+        >
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <span class="section-kicker">
+                        RANK PROGRESSION
+                    </span>
+
+                    <h2 id="progress-title">
+                        Sua progressão
+                    </h2>
+
+                    <p>
+                        Visualize sua posição atual dentro da
+                        progressão ranqueada.
+                    </p>
+
+                </div>
+
+
+                <div class="progress-dashboard">
+
+
+                    <!-- RANK ATUAL -->
+
+                    <article class="panel rank-progress-card">
+
+                        <span class="card-kicker">
+                            RANK ATUAL
+                        </span>
+
+                        <div
+                            id="current-rank-emblem"
+                            class="large-rank-emblem"
+                            aria-hidden="true"
+                        >
+                            ◈
+                        </div>
+
+                        <h3 id="current-rank-display">
+                            Diamante III
+                        </h3>
+
+                        <span id="current-pdl-display">
+                            65 PDL
+                        </span>
+
+                    </article>
+
+
+                    <!-- PROGRESSÃO -->
+
+                    <article class="panel progression-card">
+
+                        <div class="progression-header">
+
+                            <div>
+
+                                <span class="card-kicker">
+                                    PROGRESSÃO
+                                </span>
+
+                                <h3>
+                                    Caminho até o próximo rank
+                                </h3>
+
+                            </div>
+
+                            <strong id="overall-progress">
+                                65%
+                            </strong>
+
+                        </div>
+
+
+                        <div class="rank-road">
+
+                            <div class="rank-road-line">
+
+                                <span
+                                    class="rank-road-progress"
+                                    id="rank-road-progress"
+                                ></span>
+
+                            </div>
+
+
+                            <div class="rank-road-points">
+
+                                <span class="rank-point active">
+                                    <small>
+                                        ATUAL
+                                    </small>
+
+                                    <strong id="road-current-rank">
+                                        D III
+                                    </strong>
+                                </span>
+
+
+                                <span class="rank-point">
+
+                                    <small>
+                                        PRÓXIMO
+                                    </small>
+
+                                    <strong id="road-next-rank">
+                                        D II
+                                    </strong>
+
+                                </span>
+
+
+                                <span class="rank-point">
+
+                                    <small>
+                                        META
+                                    </small>
+
+                                    <strong id="road-target-rank">
+                                        MESTRE
+                                    </strong>
+
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             STATISTICS
+             ===================================================== -->
+
+        <section
+            id="statistics"
+            class="statistics-section"
+            aria-labelledby="statistics-title"
+        >
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <span class="section-kicker">
+                        PERFORMANCE
+                    </span>
+
+                    <h2 id="statistics-title">
+                        Estatísticas
+                    </h2>
+
+                    <p>
+                        Acompanhe os principais indicadores das
+                        suas partidas simuladas.
+                    </p>
+
+                </div>
+
+
+                <div class="statistics-grid">
+
+
+                    <!-- VITÓRIAS -->
+
+                    <article class="stat-card">
+
+                        <span class="stat-label">
+                            VITÓRIAS
+                        </span>
+
+                        <strong
+                            id="stat-wins"
+                            class="stat-value"
+                        >
+                            0
+                        </strong>
+
+                        <span class="stat-description">
+                            Partidas vencidas
+                        </span>
+
+                    </article>
+
+
+                    <!-- DERROTAS -->
+
+                    <article class="stat-card">
+
+                        <span class="stat-label">
+                            DERROTAS
+                        </span>
+
+                        <strong
+                            id="stat-losses"
+                            class="stat-value"
+                        >
+                            0
+                        </strong>
+
+                        <span class="stat-description">
+                            Partidas perdidas
+                        </span>
+
+                    </article>
+
+
+                    <!-- WIN RATE -->
+
+                    <article class="stat-card">
+
+                        <span class="stat-label">
+                            WIN RATE
+                        </span>
+
+                        <strong
+                            id="stat-winrate"
+                            class="stat-value"
+                        >
+                            0%
+                        </strong>
+
+                        <span class="stat-description">
+                            Taxa de vitória
+                        </span>
+
+                    </article>
+
+
+                    <!-- PDL -->
+
+                    <article class="stat-card">
+
+                        <span class="stat-label">
+                            PDL MÉDIO
+                        </span>
+
+                        <strong
+                            id="stat-average-points"
+                            class="stat-value"
+                        >
+                            0
+                        </strong>
+
+                        <span class="stat-description">
+                            PDL por partida
+                        </span>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             HISTORY
+             ===================================================== -->
+
+        <section
+            id="history"
+            class="history-section"
+            aria-labelledby="history-title"
+        >
+
+            <div class="container">
+
+                <div class="section-heading section-heading-inline">
+
+                    <div>
+
+                        <span class="section-kicker">
+                            MATCH HISTORY
+                        </span>
+
+                        <h2 id="history-title">
+                            Histórico de partidas
+                        </h2>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        id="clear-history-button"
+                        class="btn btn-secondary"
+                    >
+                        Limpar histórico
+                    </button>
+
+                </div>
+
+
+                <article class="panel history-panel">
+
+                    <div
+                        id="history-empty"
+                        class="history-empty"
+                    >
+
+                        <span
+                            class="history-empty-icon"
+                            aria-hidden="true"
+                        >
+                            ◇
+                        </span>
+
+                        <h3>
+                            Nenhuma partida registrada
+                        </h3>
+
+                        <p>
+                            Os resultados calculados aparecerão
+                            aqui automaticamente.
+                        </p>
+
+                    </div>
+
+
+                    <div
+                        id="history-content"
+                        class="history-content hidden"
+                    >
+
+                        <div class="table-wrapper">
+
+                            <table class="history-table">
+
+                                <caption>
+                                    Histórico das partidas calculadas
+                                </caption>
+
+                                <thead>
+
+                                    <tr>
+
+                                        <th scope="col">
+                                            Resultado
+                                        </th>
+
+                                        <th scope="col">
+                                            Rank
+                                        </th>
+
+                                        <th scope="col">
+                                            PDL anterior
+                                        </th>
+
+                                        <th scope="col">
+                                            Variação
+                                        </th>
+
+                                        <th scope="col">
+                                            PDL final
+                                        </th>
+
+                                        <th scope="col">
+                                            Status
+                                        </th>
+
+                                    </tr>
+
+                                </thead>
+
+                                <tbody id="history-list">
+
+                                    <!--
+                                        As partidas serão inseridas
+                                        dinamicamente pelo app.js.
+                                    -->
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             INFORMATION
+             ===================================================== -->
+
+        <section
+            class="information-section"
+            aria-labelledby="information-title"
+        >
+
+            <div class="container">
+
+                <article class="information-panel">
+
+                    <div class="information-icon" aria-hidden="true">
+                        ℹ
+                    </div>
+
+                    <div class="information-content">
+
+                        <span class="section-kicker">
+                            SOBRE A CALCULADORA
+                        </span>
+
+                        <h2 id="information-title">
+                            Simule. Analise. Evolua.
+                        </h2>
+
+                        <p>
+                            A Ranked Calculator foi desenvolvida
+                            para facilitar a visualização da sua
+                            progressão competitiva. Informe os
+                            dados da partida e acompanhe como o
+                            resultado altera sua classificação.
+                        </p>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================================================
+         FOOTER
+         ========================================================= -->
+
+    <footer class="site-footer">
+
+        <div class="container footer-container">
+
+            <div class="footer-brand">
+
+                <span class="footer-brand-name">
+                    RANKED CALCULATOR
+                </span>
+
+                <span class="footer-brand-description">
+                    Calculadora de partidas ranqueadas.
+                </span>
+
+            </div>
+
+
+            <div class="footer-meta">
+
+                <span>
+                    Desenvolvido para fins educacionais.
+                </span>
+
+                <span>
+                    © <span id="current-year">2026</span>
+                    Ranked Calculator
+                </span>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- =========================================================
+         GLOBAL FEEDBACK
+         ========================================================= -->
+
+    <div
+        id="toast-container"
+        class="toast-container"
+        aria-live="polite"
+        aria-atomic="true"
+    ></div>
+
+
+    <!-- =========================================================
+         MODAL / CONFIRMAÇÃO
+         ========================================================= -->
+
+    <div
+        id="modal-overlay"
+        class="modal-overlay hidden"
+        aria-hidden="true"
+    >
+
+        <div
+            id="confirmation-modal"
+            class="modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="modal-title"
+        >
+
+            <div class="modal-header">
+
+                <span
+                    class="modal-icon"
+                    aria-hidden="true"
+                >
+                    ⚠
+                </span>
+
+                <h2 id="modal-title">
+                    Confirmar ação
+                </h2>
+
+            </div>
+
+            <div class="modal-body">
+
+                <p id="modal-message">
+                    Deseja realmente executar esta ação?
+                </p>
+
+            </div>
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    id="modal-cancel"
+                    class="btn btn-secondary"
+                >
+                    Cancelar
+                </button>
+
+                <button
+                    type="button"
+                    id="modal-confirm"
+                    class="btn btn-danger"
+                >
+                    Confirmar
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================================
+         JAVASCRIPT
+         ========================================================= -->
+
+    <script
+        src="data.js"
+    ></script>
+
+    <script
+        src="app.js"
+    ></script>
+
+</body>
+
+</html>
